@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<title>Nova fylder 13 – Gavekort (diva edition)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&family=Dancing+Script:wght@600;700&display=swap');
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:#0d0d10;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    font-family:'Poppins', sans-serif;
+  }
+
+  .card{
+    position:relative;
+    width:920px;
+    height:560px;
+    border-radius:26px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 90% 10%, #FFD84D 0%, transparent 32%),
+      radial-gradient(circle at 8% 12%, #FF3DA6 0%, transparent 36%),
+      radial-gradient(circle at 85% 90%, #B14EFF 0%, transparent 38%),
+      #17141c;
+    box-shadow:0 40px 80px rgba(0,0,0,0.55);
+    border:5px solid #fff;
+  }
+
+  .sticker{
+    position:absolute;
+    font-size:26px;
+    z-index:5;
+    filter:drop-shadow(0 2px 0 rgba(0,0,0,0.4));
+  }
+  .st1{ top:16px; right:300px; transform:rotate(10deg); font-size:24px;}
+  .st2{ bottom:20px; left:320px; transform:rotate(-8deg); font-size:22px;}
+  .st3{ bottom:70px; right:24px; transform:rotate(10deg); font-size:24px;}
+  .st4{ top:70px; right:24px; transform:rotate(-6deg); font-size:20px;}
+
+  .content{
+    position:relative;
+    z-index:2;
+    display:flex;
+    height:100%;
+  }
+
+  /* ---------- LEFT: phone / TikTok mockup ---------- */
+  .phone-col{
+    width:270px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+  }
+
+  .phone{
+    width:220px;
+    height:490px;
+    border-radius:34px;
+    background:#000;
+    border:6px solid #2a2a2f;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  }
+
+  .phone-screen{
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(circle at 30% 20%, #FF3DA6 0%, transparent 45%),
+      radial-gradient(circle at 80% 15%, #FFD84D 0%, transparent 40%),
+      radial-gradient(circle at 60% 80%, #B14EFF 0%, transparent 50%),
+      #2a1030;
+  }
+
+  .tabs{
+    position:absolute;
+    top:18px; left:0; right:0;
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    font-size:11px;
+    font-weight:700;
+    color:rgba(255,255,255,0.55);
+  }
+  .tabs .active{ color:#fff; border-bottom:2px solid #fff; padding-bottom:3px; }
+
+  .avatar-face{
+    position:absolute;
+    top:46%;
+    left:50%;
+    transform:translate(-50%,-55%);
+    width:130px;
+  }
+
+  .side-icons{
+    position:absolute;
+    right:10px;
+    bottom:90px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    color:#fff;
+    font-size:10px;
+    font-weight:700;
+    text-align:center;
+  }
+  .side-icons .icon{ font-size:22px; }
+
+  .caption{
+    position:absolute;
+    left:12px;
+    bottom:16px;
+    right:60px;
+    color:#fff;
+    font-size:11.5px;
+    font-weight:600;
+    line-height:1.4;
+  }
+  .caption .handle{ font-weight:800; font-size:12.5px; }
+
+  /* ---------- RIGHT: content panel ---------- */
+  .panel{
+    flex:1;
+    padding:36px 42px 28px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+
+  .top{ display:flex; flex-direction:column; gap:6px; }
+
+  .eyebrow{
+    font-family:'Dancing Script', cursive;
+    font-size:26px;
+    font-weight:700;
+    background:linear-gradient(90deg,#FFD84D,#FF3DA6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  h1{
+    margin:2px 0 0;
+    font-weight:900;
+    font-size:38px;
+    line-height:1.1;
+    color:#fff;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  h1 .grad{
+    background:linear-gradient(90deg,#FF3DA6,#FFD84D,#B14EFF);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .subrizz{
+    font-size:13px;
+    color:#FFD84D;
+    font-weight:700;
+    margin-top:2px;
+    letter-spacing:0.3px;
+  }
+
+  .quest{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(4px);
+    border:2px solid rgba(255,255,255,0.25);
+    border-radius:18px;
+    padding:18px 22px;
+    margin-top:16px;
+  }
+  .quest-title{
+    font-weight:800;
+    font-size:14px;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    background:linear-gradient(90deg,#FFD84D,#FF3DA6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:8px;
+  }
+  .quest-body{
+    font-size:15.5px;
+    line-height:1.55;
+    color:#fff;
+    margin:0;
+    font-weight:500;
+  }
+  .quest-body b{
+    color:#0d0d10;
+    background:#FFD84D;
+    padding:0 5px;
+    border-radius:4px;
+    font-weight:800;
+  }
+  .quest-body .pink{
+    color:#0d0d10;
+    background:#FF87C8;
+    padding:0 5px;
+    border-radius:4px;
+    font-weight:800;
+  }
+
+  .footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:16px;
+  }
+  .from{
+    font-size:14.5px;
+    color:#fff;
+    font-weight:700;
+  }
+
+  .stamp{
+    font-weight:800;
+    font-size:12.5px;
+    color:#0d0d10;
+    background:linear-gradient(90deg,#FFD84D,#FF3DA6);
+    border-radius:20px;
+    padding:9px 16px;
+    letter-spacing:0.3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="sticker st1">💅</div>
+  <div class="sticker st2">🛍️</div>
+  <div class="sticker st3">✨</div>
+  <div class="sticker st4">🔥</div>
+
+  <div class="content">
+
+    <div class="phone-col">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="tabs"><span>Følger</span><span class="active">For dig</span></div>
+
+          <svg class="avatar-face" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="66" rx="34" ry="32" fill="#FFDCC2" stroke="#fff" stroke-width="2"/>
+            <path d="M28 58 Q60 24 92 58 L88 44 Q60 20 32 44 Z" fill="#3a2418"/>
+            <ellipse cx="47" cy="64" rx="5" ry="6" fill="#2a1a12"/>
+            <ellipse cx="73" cy="64" rx="5" ry="6" fill="#2a1a12"/>
+            <path d="M40 66 l-6 -3 M80 66 l6 -3" stroke="#2a1a12" stroke-width="2" stroke-linecap="round"/>
+            <path d="M50 82 Q60 90 70 82" stroke="#8a3b52" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="42" cy="78" rx="6" ry="4" fill="#FF87C8" opacity="0.7"/>
+            <ellipse cx="78" cy="78" rx="6" ry="4" fill="#FF87C8" opacity="0.7"/>
+            <path d="M42 30 q18 -14 36 0 l-4 8 q-14 -10 -28 0 z" fill="#FFD84D"/>
+            <circle cx="60" cy="20" r="4" fill="#FF3DA6"/>
+          </svg>
+
+          <div class="side-icons">
+            <div><div class="icon">❤️</div>143K</div>
+            <div><div class="icon">💬</div>2.5K</div>
+            <div><div class="icon">🔗</div>Del</div>
+          </div>
+
+          <div class="caption">
+            <div class="handle">@nova.core 💅</div>
+            #maincharacter #slay #13svippet
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="top">
+        <div class="eyebrow">it's giving diva era ✨</div>
+        <h1>Tillykke med<br><span class="grad">13 år, Nova!</span></h1>
+        <div class="subrizz">POV: du er hovedpersonen i dit eget liv fr fr 💅📸</div>
+      </div>
+
+      <div class="quest">
+        <div class="quest-title">Ny quest: shopping spree arc 🛍️💸</div>
+        <p class="quest-body">
+          No because dine onkler har unlocket <b>500 kr</b> til en shoppetur sammen med dem, bestie. I finder outfits, laver et par "get ready with me"-øjeblikke, og du slayer garderoben helt gratis. Det bliver <span class="pink">iconic</span>, no cap 💖✨
+        </p>
+      </div>
+
+      <div class="footer">
+        <div class="from">Fra dine (lidt cringe) onkler 💅🫶</div>
+        <div class="stamp">GAVE ✓ SLAY</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
